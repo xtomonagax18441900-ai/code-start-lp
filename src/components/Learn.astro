@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section section--alt" aria-labelledby="learn-title">
+  <div class="container">
+    <h2 class="section__title" id="learn-title">{site.learn.title}</h2>
+    <ul class="card-grid">
+      {
+        site.learn.items.map((item) => (
+          <li class="card">
+            <h3 class="card__text">{item.text}</h3>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

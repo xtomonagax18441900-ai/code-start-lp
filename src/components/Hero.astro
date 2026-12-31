@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const commaIndex = site.catchCopy.main.indexOf('、');
+const heroLead =
+  commaIndex >= 0 ? site.catchCopy.main.slice(0, commaIndex + 1) : site.catchCopy.main;
+const heroRest = commaIndex >= 0 ? site.catchCopy.main.slice(commaIndex + 1) : '';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__title-lead">{heroLead}</span>
+      {heroRest && <span class="hero__title-rest">{heroRest}</span>}
+    </h1>
+    <p class="hero__sub">{site.catchCopy.sub}</p>
+    <a class="consult-button" href={`#${site.hero.consultTargetId}`}>
+      {site.consultButtonLabel}
+    </a>
+  </div>
+</section>

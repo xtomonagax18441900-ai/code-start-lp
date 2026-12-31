@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+---
+
+<section
+  class="final-cta"
+  id={site.finalCta.id}
+  aria-labelledby="final-cta-title"
+>
+  <div class="container">
+    <h2 class="final-cta__title" id="final-cta-title">{site.catchCopy.main}</h2>
+    <button class="consult-button" type="button" id="final-consult-button">
+      {site.consultButtonLabel}
+    </button>
+    <p
+      class="final-cta__notice"
+      id={site.finalCta.noticeId}
+      role="status"
+      hidden
+    >
+      {site.sampleNotice}
+    </p>
+  </div>
+</section>
+
+<script>
+  const button = document.getElementById('final-consult-button');
+  const notice = document.querySelector('.final-cta__notice');
+
+  button?.addEventListener('click', () => {
+    if (notice instanceof HTMLElement) {
+      notice.hidden = false;
+    }
+  });
+</script>

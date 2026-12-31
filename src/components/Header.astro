@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site';
+import { withBase } from '../utils/url';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-logo" href={withBase()}>{site.header.logoLabel}</a>
+  </div>
+</header>
