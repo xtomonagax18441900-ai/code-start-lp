@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section section--alt" aria-labelledby="faq-title">
+  <div class="container">
+    <h2 class="section__title" id="faq-title">{site.faq.title}</h2>
+    <div class="faq-list">
+      {
+        site.faq.items.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span class="faq-item__q" aria-hidden="true">Q</span>
+              <h3 class="faq-item__question">{item.question}</h3>
+            </summary>
+            <div class="faq-item__body">
+              <p class="faq-item__a" aria-hidden="true">A</p>
+              <p class="faq-item__answer-text">{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

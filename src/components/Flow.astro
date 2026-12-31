@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" aria-labelledby="flow-title">
+  <div class="container">
+    <h2 class="section__title" id="flow-title">{site.flow.title}</h2>
+    <ol class="step-list">
+      {
+        site.flow.steps.map((item) => (
+          <li class="step-card">
+            <p class="step-card__label">{item.step}</p>
+            <h3 class="step-card__text">{item.text}</h3>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
